@@ -20,12 +20,10 @@ jobs:
       env:
         POLARIS_SERVER_URL: ${{ vars.POLARIS_SERVER_URL }}
         POLARIS_ACCESS_TOKEN: ${{ secrets.POLARIS_ACCESS_TOKEN }}
-        POLARIS_PROJECT: ${{ github.event.repository.name }}
-        POLARIS_ZIP: polaris_cli-linux64.zip
       run: |
-        curl -fLOsS $POLARIS_SERVER_URL/api/tools/$POLARIS_ZIP
-        unzip -d $RUNNER_TEMP -jo $POLARIS_ZIP && rm -f $POLARIS_ZIP
-        $RUNNER_TEMP/polaris --co project.name=$POLARIS_PROJECT analyze -w
+        curl -fLsS -o polaris.zip $POLARIS_SERVER_URL/api/tools/polaris_cli-linux64.zip
+        unzip -d $RUNNER_TEMP -jo polaris.zip && rm -f polaris.zip
+        $RUNNER_TEMP/polaris --co project.name=chuckaude-${{ github.event.repository.name }} analyze -w
 #    - name: Save Logs
 #      if: always()
 #      uses: actions/upload-artifact@v3

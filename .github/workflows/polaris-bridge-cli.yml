@@ -21,10 +21,10 @@ jobs:
         BRIDGE_POLARIS_SERVERURL: ${{ vars.POLARIS_SERVERURL }}
         BRIDGE_POLARIS_ACCESSTOKEN: ${{ secrets.POLARIS_ACCESSTOKEN }}
         BRIDGE_POLARIS_APPLICATION_NAME: chuckaude-${{ github.event.repository.name }}
-        BRIDGE_POLARIS_PROJECT_NAME: chuckaude-${{ github.event.repository.name }}
-        BRIDGECLI_LINUX64: ${{ vars.BRIDGECLI_LINUX64 }}
+        BRIDGE_POLARIS_PROJECT_NAME: ${{ github.event.repository.name }}
+        BRIDGE_POLARIS_BRANCH_NAME: ${{ github.event.ref_name }}
       run: |
-        curl -fLsS -o bridge.zip $BRIDGECLI_LINUX64 && unzip -qo -d $RUNNER_TEMP bridge.zip && rm -f bridge.zip
+        curl -fLsS -o bridge.zip ${{ vars.BRIDGECLI_LINUX64 }} && unzip -qo -d $RUNNER_TEMP bridge.zip && rm -f bridge.zip
         $RUNNER_TEMP/synopsys-bridge --verbose --stage polaris polaris.assessment.types=SAST,SCA
 #    - name: Save Logs
 #      if: always()

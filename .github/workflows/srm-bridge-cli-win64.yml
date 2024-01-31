@@ -1,5 +1,5 @@
 # example workflow for SRM scans using the Bridge CLI
-name: srm-bridge-cli
+name: srm-bridge-cli-win64
 on:
   push:
     branches: [ main, master, develop, stage, release ]
@@ -27,7 +27,7 @@ jobs:
         Invoke-WebRequest -Uri ${{ vars.BRIDGECLI_WIN64 }} -OutFile bridge.zip
         Expand-Archive -Path bridge.zip -DestinationPath ${{ runner.temp }} -Force
         Remove-Item -Path bridge.zip -Force
-        ${{ runner.temp }}/synopsys-bridge --verbose --stage srm
+        ${{ runner.temp }}/synopsys-bridge --stage srm
 #    - name: Save Logs
 #      if: always()
 #      uses: actions/upload-artifact@v3

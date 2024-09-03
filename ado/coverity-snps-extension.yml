@@ -3,10 +3,8 @@
 trigger:
 - main
 - develop
-
 pool:
   vmImage: ubuntu-latest
-
 variables:
   - group: poc357.coverity.synopsys.com
   - name: COVERITY_VIEW
@@ -14,7 +12,6 @@ variables:
       value: ''
     ${{ else }}:
       value: 'Outstanding Issues'
-
 steps:
 - task: JavaToolInstaller@0
   displayName: 'Use Java 17'
@@ -22,12 +19,10 @@ steps:
     versionSpec: 17
     jdkArchitectureOption: x64
     jdkSourceOption: PreInstalled
-
 - task: Maven@4
   displayName: 'Maven Build'
   inputs:
     options: '-B -DskipTests'
-
 - task: SynopsysSecurityScan@1
   displayName: 'Coverity Scan'
   inputs:
@@ -37,9 +32,9 @@ steps:
     coverity_policy_view: $(COVERITY_VIEW)
     coverity_prcomment_enabled: true
     azure_token: $(System.AccessToken)
+    mark_build_status: 'SucceededWithIssues'
     # coverity_local: true
     # include_diagnostics: true
-
 - task: ArchiveFiles@2
   displayName: 'Copy Log Files'
   condition: succeededOrFailed()
@@ -48,7 +43,6 @@ steps:
     rootFolderOrFile: .bridge
     includeRootFolder: false
     archiveFile: '$(Build.ArtifactStagingDirectory)/bridge-logs.zip'
-
 - task: PublishBuildArtifacts@1
   displayName: 'Publish Log Files'
   condition: succeededOrFailed()

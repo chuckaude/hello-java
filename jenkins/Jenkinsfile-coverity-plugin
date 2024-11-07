@@ -19,13 +19,13 @@ pipeline {
             }
         }
         stage('Coverity') {
-            steps {
             when {
                 anyOf {
                     environment name: 'FULLSCAN', value: 'true'
                     environment name: 'PRSCAN', value: 'true'
                 }
             }
+            steps {
                 synopsys_scan product: 'coverity',
                     coverity_project_name: "$REPO_NAME",
                     coverity_stream_name: "$REPO_NAME-$BRANCH_NAME",

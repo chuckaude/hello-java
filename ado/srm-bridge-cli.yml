@@ -5,7 +5,7 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 variables:
-  - group: poc357.srm.synopsys.com
+  - group: poc222.srm.synopsys.com
 steps:
 - task: JavaToolInstaller@0
   displayName: 'Use Java 17'
@@ -19,7 +19,7 @@ steps:
     options: '-B -DskipTests'
 - bash: |
     curl -fLsS -o bridge.zip $BRIDGECLI_LINUX64 && unzip -qo -d $(Agent.TempDirectory) bridge.zip && rm -f bridge.zip
-    $(Agent.TempDirectory)/synopsys-bridge --stage srm
+    $(Agent.TempDirectory)/bridge-cli-bundle-linux64/bridge-cli --stage srm
   env:
     BRIDGE_SRM_URL: $(SRM_URL)
     BRIDGE_SRM_APIKEY: $(SRM_APIKEY)

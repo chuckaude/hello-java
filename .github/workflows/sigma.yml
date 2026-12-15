@@ -12,6 +12,6 @@ jobs:
     - name: SIGMA analysis
       run: ${{ runner.temp }}/sigma analyze --format github
     - name: Upload SARIF file
-      uses: github/codeql-action/upload-sarif@f205ea1c3313d32999d8d6a48b4f6530d4437b38 # v4.37.4
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       with:
         sarif_file: sigma-results.json
